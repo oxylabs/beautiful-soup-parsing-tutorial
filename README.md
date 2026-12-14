@@ -9,6 +9,26 @@
 <a href="https://discord.gg/Pds3gBmKMH"><img src="https://img.shields.io/badge/💬_Discord-5865F2?style=for-the-badge" alt="Discord"></a>
 <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/▶️_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 
+- [What is Beautiful Soup?](#what-is-beautiful-soup)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is Beautiful Soup?
+
+Beautiful Soup is a Python library that turns an HTML or XML document into a tree of objects you
+can search. It does not fetch anything and it does not render anything — you hand it markup, and
+it gives you a structure where `soup.find('h2')` or `soup.find_all('li')` returns elements rather
+than text you have to pick apart with a regular expression.
+
+Its distinguishing feature is tolerance. Real pages are full of unclosed tags, duplicate
+attributes and markup no standard would accept, and Beautiful Soup parses them anyway, which is
+why it remains the usual first choice for parsing scraped pages. This tutorial works through it on
+a small sample document, so each method's output is easy to follow before you point it at
+something larger.
+
 ## Installing Beautiful Soup
 
 ```bash
@@ -253,3 +273,58 @@ This line finds all instances of the `<li>` tag and stores it in the results obj
     df = pd.DataFrame({'Names': results})
     df.to_csv('names.csv', index=False, encoding='utf-8')
 ```
+
+## Practical use cases
+
+| Use case | What it shows |
+| --- | --- |
+| Installing and loading | Beautiful Soup installed and pointed at an HTML document |
+| Traversing tags | Moving through the tree by tag name to reach the element you want |
+| Reading content | The full contents of a tag, including its nested children |
+| Finding by ID | A single element located with `find` and an `id` attribute |
+| Finding all matches | `find_all` collecting every matching tag and extracting its text |
+| Exporting | Parsed values written to a `.csv` file for use elsewhere |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=beautiful-soup-parsing-tutorial&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Does Beautiful Soup download pages?
+
+No. It parses markup you already have. Pair it with `requests` for the fetching, or with [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=beautiful-soup-parsing-tutorial&groupid=877) when the page needs rendering or the collection has to run at scale.
+
+### `find` or `find_all` — which do I need?
+
+`find` returns the first match or `None`; `find_all` returns a list of every match, empty if there are none. Use `find` for something that occurs once, such as a page title, and `find_all` for repeated elements such as rows in a listing.
+
+### Which parser should I pass to Beautiful Soup?
+
+`html.parser` ships with Python and needs no installation. `lxml` is faster and more forgiving of broken markup, at the cost of a dependency. For XML, use `lxml-xml` — see [how to parse XML in Python](https://github.com/oxylabs/how-to-parse-xml-in-python).
+
+### Why does my selector return an empty list?
+
+Usually because the element is not in the HTML the server sent. Print the markup Beautiful Soup actually received before trusting the selector — if the page builds itself in the browser, the tag you are looking for was never there to find.
+
+### Can I use CSS selectors instead of `find_all`?
+
+Yes — `soup.select('div.price > span')` takes a CSS selector and returns a list. It is often shorter than chained `find_all` calls when the path to an element is deep.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=beautiful-soup-parsing-tutorial&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=beautiful-soup-parsing-tutorial&groupid=877)
+- [Beautiful Soup data parsing](https://github.com/oxylabs/web-scraping-data-parsing-beautiful-soup) and [Python web scraping](https://oxylabs.io/blog/python-web-scraping?utm_source=github&utm_medium=referral&utm_content=beautiful-soup-parsing-tutorial&groupid=877)
+- [PyQuery](https://github.com/oxylabs/parse-html-pyquery) and [lxml](https://github.com/oxylabs/lxml-tutorial) — the main alternatives
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=beautiful-soup-parsing-tutorial&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=beautiful-soup-parsing-tutorial&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
